@@ -13,7 +13,8 @@ struct Bme280Reading {
 
 class Bme280 {
 public:
-    Bme280(i2c_inst_t *i2c, unsigned sda_pin, unsigned scl_pin, unsigned baud = 100'000);
+    Bme280(i2c_inst_t *i2c, unsigned sda_pin, unsigned scl_pin,
+           unsigned baud = 100'000, double altitude_m = 0.0);
 
     void init();
     bool connect();
@@ -43,6 +44,7 @@ private:
     unsigned sda_pin_;
     unsigned scl_pin_;
     unsigned baud_;
+    double altitude_m_;
     uint8_t address_ = 0;
     Calibration cal_{};
     Bme280Reading reading_{};

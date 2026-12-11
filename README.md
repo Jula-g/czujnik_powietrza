@@ -5,7 +5,7 @@ Environmental and air quality monitoring station built for the **Raspberry Pi Pi
 ## Features
 
 - **Air quality monitoring (PMS5003):** Measures atmospheric PM1.0, PM2.5, and PM10 concentrations (µg/m³) over UART with a sliding-window, checksum-verified 32-byte frame parser, 30 s startup stabilization, and 10 s stale-data timeout.
-- **Weather monitoring (BME280):** Measures temperature (°C), relative humidity (%), and atmospheric pressure (hPa) over I2C with automatic address detection (`0x76` / `0x77`), factory calibration compensation, and automatic reconnection every 5 s if disconnected.
+- **Weather monitoring (BME280):** Measures temperature (°C), relative humidity (%), and sea-level-reduced atmospheric pressure (hPa, configured for Wrocław at 120 m a.s.l.) over I2C with automatic address detection (`0x76` / `0x77`), factory calibration compensation, and automatic reconnection every 5 s if disconnected.
 - **E-paper UI (Pico Inky Pack, 296×128):** Refreshes automatically every 60 s (first draw 3 s after boot) or immediately when switching views with the onboard buttons.
 - **USB serial telemetry:** Outputs sensor readings, button presses, and status messages over USB CDC every 2 s.
 

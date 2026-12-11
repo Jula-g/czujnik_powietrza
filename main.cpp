@@ -13,6 +13,7 @@
 constexpr unsigned SDA_PIN = 6;
 constexpr unsigned SCL_PIN = 7;
 constexpr unsigned I2C_BAUD = 100'000;
+constexpr double ALTITUDE_M = 120.0; // Wroclaw, Poland (~120 m n.p.m.)
 
 // PMS5003: sensor RX -> GP0 (UART0 TX), sensor TX -> GP1 (UART0 RX).
 constexpr unsigned PMS_TX_PIN = 0;
@@ -37,7 +38,7 @@ int main() {
     InkyScreen screen(BTN_A_PIN, BTN_B_PIN, BTN_C_PIN);
     screen.init();
 
-    Bme280 bme(i2c1, SDA_PIN, SCL_PIN, I2C_BAUD);
+    Bme280 bme(i2c1, SDA_PIN, SCL_PIN, I2C_BAUD, ALTITUDE_M);
     bme.init();
 
     Pms5003 pms(uart0, PMS_TX_PIN, PMS_RX_PIN, PMS_BAUD);

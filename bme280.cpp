@@ -21,8 +21,10 @@ int16_t signed12(uint16_t value) {
 
 }
 
-Bme280::Bme280(i2c_inst_t *i2c, unsigned sda_pin, unsigned scl_pin, unsigned baud)
-    : i2c_(i2c), sda_pin_(sda_pin), scl_pin_(scl_pin), baud_(baud) {}
+Bme280::Bme280(i2c_inst_t *i2c, unsigned sda_pin, unsigned scl_pin,
+               unsigned baud, double altitude_m)
+    : i2c_(i2c), sda_pin_(sda_pin), scl_pin_(scl_pin),
+      baud_(baud), altitude_m_(altitude_m) {}
 
 void Bme280::init() {
     i2c_init(i2c_, baud_);
@@ -145,7 +147,13 @@ bool Bme280::compensate(int adc_p, int adc_t, int adc_h, Bme280Reading &out) con
     p1 = cal_.p9 * p * p / 2147483648.0;
     p2 = p * cal_.p8 / 32768.0;
     p = p + (p1 + p2 + cal_.p7) / 16.0;
-    out.pressure_hpa = p / 100.0;
+    const double temp_k = out.temperature_c + 273.15;
+    const double sea_level_base = 1.0 + 0.0065 * altitude_m_ / temp_k;
+    if (temp_k <= 0.0 || sea_level_base <= 0.0)
+        return false;
+    // Reduce station pressure to sea level (hypsometric formula).
+    // shortcut: uses local sensor temp (indoor temp adds ~1 hPa winter bias); pass outdoor temp if needed
+    out.pressure_hpa = (p / 100.0) * std::pow(sea_level_base, 5.25588);
 
     double h = t_fine - 76800.0;
     h = (adc_h - (cal_.h4 * 64.0 + cal_.h5 / 16384.0 * h)) *
